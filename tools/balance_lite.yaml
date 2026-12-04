@@ -1,0 +1,22 @@
+identity:
+  name: "balance_lite"
+  author: "spacecommand"
+  label:
+    en_US: "Wallet balance (lite)"
+description:
+  human:
+    en_US: "ETH and USDC balance of a wallet on Base. Paid: $0.002 USDC per call via x402."
+  llm: "ETH and USDC balance of a wallet on Base. Paid: $0.002 USDC per call via x402. Input: one 0x address. Returns JSON; if no credit key is configured it returns the x402 payment offer instead of data. Not investment advice."
+parameters:
+  - name: address
+    type: string
+    required: true
+    label:
+      en_US: "Address"
+    human_description:
+      en_US: "Wallet address on Base (0x...)"
+    llm_description: "Wallet address on Base, 0x followed by 40 hex characters"
+    form: llm
+extra:
+  python:
+    source: tools/balance_lite.py

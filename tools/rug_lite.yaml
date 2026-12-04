@@ -1,0 +1,22 @@
+identity:
+  name: "rug_lite"
+  author: "spacecommand"
+  label:
+    en_US: "Rug check (lite)"
+description:
+  human:
+    en_US: "Lite rug check for an ERC-20 token on Base: pass/fail, confidence, reason and warning flags. Paid: $0.005 USDC per call via x402 or 1 credit with X-API-Key."
+  llm: "Lite rug check for an ERC-20 token on Base: pass/fail, confidence, reason and warning flags. Paid: $0.005 USDC per call via x402 or 1 credit with X-API-Key. Input: one 0x address. Returns JSON; if no credit key is configured it returns the x402 payment offer instead of data. Not investment advice."
+parameters:
+  - name: address
+    type: string
+    required: true
+    label:
+      en_US: "Address"
+    human_description:
+      en_US: "ERC-20 token contract address on Base (0x...)"
+    llm_description: "ERC-20 token contract address on Base, 0x followed by 40 hex characters"
+    form: llm
+extra:
+  python:
+    source: tools/rug_lite.py
